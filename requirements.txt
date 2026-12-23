@@ -1,8 +1,9 @@
 streamlit==1.57.0
-groq
-python-dotenv
-Pillow
-pypdf
-PyMuPDF
-plotly
-numpy
+groq>=0.18.0
+python-dotenv>=1.0.1
+Pillow>=10.0.0
+pypdf>=5.0.0
+PyMuPDF>=1.24.0
+plotly>=5.24.0
+numpy>=1.26.0
+pytest>=8.0.0
