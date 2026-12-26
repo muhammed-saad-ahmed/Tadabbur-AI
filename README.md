@@ -1,89 +1,115 @@
-# Tadabbur AI
+<p align="center">
+  <img src="assets/screenshot-graph.png" alt="Tadabbur AI showing its sidebar, settings and a graph of y = x^3 - 3x" width="100%">
+</p>
 
-**Deeper than the surface · Conceptual learning with visual explanations**  
-Created & developed by Muhammad Saad Ahmed.
+<h1 align="center">Tadabbur AI</h1>
 
-Tadabbur AI helps students understand concepts rather than simply collect answers. It combines conversational tutoring, image/PDF question understanding, mathematical visualisation and guided follow-up learning.
+<p align="center">
+  <b>Deeper than the surface</b><br>
+  A free AI study tutor for Pakistan Boards, Cambridge O/A Levels and SAT students
+</p>
 
-## Preserved learning coverage
-- Pakistan Boards: Sindh, Punjab, Federal, Balochistan, KPK, AJK, Cambridge O/A Levels and All Boards.
-- Subjects: Physics, Chemistry, Biology, Mathematics and Computer Science.
-- SAT: Reading & Writing, Math and supported SAT domains.
-- Answer languages and explanation styles.
-- Text questions, JPG/JPEG/PNG/WEBP images and PDFs.
-- Markdown and LaTeX answers, mathematical function graphs and data charts.
-- Recent conversation context and local greetings/creator responses.
+<p align="center">
+  <a href="https://tadabbur-ai.streamlit.app/"><img src="https://img.shields.io/badge/Live_App-Open-2ea44f?style=for-the-badge" alt="Open the live app"></a>
+  <img src="https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11">
+  <img src="https://img.shields.io/badge/Built_with-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Built with Streamlit">
+</p>
 
-## Interface refresh
-- Dark navy theme with sidebar logo, Chats, Library, Bookmarks and Settings (chats and bookmarks last for the session).
-- Sidebar logo: `assets/tadabbur-logo-sidebar.png`.
-- Central oversized logo removed and replaced with a clean learning welcome screen.
-- Quick-start prompts for concept learning, subject exploration and problem solving.
-- Existing chat, learning context, file upload, graph and follow-up flows retained.
+---
 
-## Engineering
-- Modular AI client, prompts, response parsing, graph engine and file processing.
-- AST-based mathematical expression validation; no unrestricted Python expression evaluation.
-- Bounded graph inputs and malformed-graph handling.
-- Image validation, resizing and compression before API submission.
-- PDF text extraction plus page rendering for scanned/visual material.
-- Streamlit Secrets + environment variable support for API credentials.
-- Provider error handling that distinguishes Groq rate-limit responses and displays available reset information.
-- Output-token and chat-history budgets (see Usage limits).
-- Session-only usage indicator (not a global quota), pytest suite and GitHub Actions CI.
+## Contents
 
-## Run locally (Windows)
-```powershell
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
-Copy-Item .env.example .env
+[About](#about) · [Features](#features) · [See it in action](#see-it-in-action) · [Coverage](#coverage) · [How it works](#how-it-works) · [Limitations](#limitations) · [Getting started](#getting-started) · [Creator](#creator)
+
+## About
+
+Finding an answer is easy. Understanding it is harder, and not every student can afford a tutor.
+
+I built Tadabbur AI as a voluntary project, on a **$0 budget** using free tools, to help students learn the concept behind the answer. *Tadabbur* means deep reflection.
+
+## Features
+
+| Feature | What you can do |
+|---|---|
+| **AI tutoring** | Get step-by-step, balanced or quick explanations |
+| **Image and PDF questions** | Upload JPG, PNG, WEBP or PDF files |
+| **Graphs** | See mathematical functions and data charts |
+| **Guided learning** | Ask for a simpler explanation, an example, a quiz or revision notes |
+| **Languages** | English, Urdu, Roman Urdu, Arabic and more |
+| **Study tools** | Topic library, bookmarks and chat list for the current session |
+
+## See it in action
+
+A student asks Tadabbur AI to plot y = x³ − 3x. It explains the intercepts, symmetry and turning points, then draws the graph shown at the top.
+
+<p align="center">
+  <img src="assets/screenshot-explanation.png" alt="Tadabbur AI explaining the features of y = x^3 - 3x step by step" width="100%">
+</p>
+
+## Coverage
+
+| Programme | Details |
+|---|---|
+| **Pakistan Boards** | Sindh, Punjab, Federal, Balochistan, KPK, AJK (classes 9 to 12) |
+| **Cambridge** | O/A Levels |
+| **Board subjects** | Physics, Chemistry, Biology, Mathematics, Computer Science |
+| **SAT** | Reading & Writing and Math, with domain selection |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Question, image or PDF] --> B[File processing]
+    B --> C[AI model via Groq]
+    C --> D[Explanation]
+    C --> E[Graph engine]
 ```
-Open `.env` and add your own Groq API key to `GROQ_API_KEY`. The `.env` file is ignored by Git and must never be committed.
 
-Then run:
-```powershell
+- **Interface:** Streamlit
+- **AI model:** Qwen 3.8 27B through the Groq API
+- **Graphs:** Plotly and NumPy
+- **Files:** Pillow, pypdf and PyMuPDF
+- **Safety:** graph expressions are validated before they are evaluated
+- **Testing:** pytest, with a GitHub Actions workflow
+
+## Limitations
+
+Tadabbur AI runs on free resources, so it has real limits:
+
+- **Usage limits:** after a long answer, you may need to wait about a minute. All users share the same limit.
+- **Answer length:** answers are kept short (up to 950 output tokens).
+- **Uploads:** up to 10 files of 20 MB each. Only the first 3 images or PDF pages are sent as pictures, and PDF text is read from the first 12 pages.
+- **Memory:** only the last 6 messages are used as context.
+- **No saved history:** chats and bookmarks are lost when the page is refreshed.
+- **Accuracy:** AI can be wrong. Check important answers with your book or teacher.
+
+This project does not claim access to official board or SAT question banks.
+
+## Getting started
+
+```bash
+git clone https://github.com/muhammed-saad-ahmed/Tadabbur-AI.git
+cd Tadabbur-AI
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+Add your own free Groq API key to `GROQ_API_KEY` in `.env`, then run:
+
+```bash
 streamlit run app.py
 ```
 
-## Deploy on Streamlit Community Cloud
-1. Push the project to your GitHub repository.
-2. Select `app.py` as the main file.
-3. Open **App settings → Secrets** and add:
-```toml
-GROQ_API_KEY = "your_actual_key_here"
-```
-4. Save and redeploy. Streamlit will rebuild from the GitHub branch.
+**Deploying:** on Streamlit Community Cloud, select `app.py` and add `GROQ_API_KEY` under **App settings → Secrets**. Never commit your key.
 
-Never commit `.env` or `.streamlit/secrets.toml`. API keys are not shown in the app UI or stored in source code.
+**Running tests:**
 
-## Tests
-```powershell
+```bash
 python -m pytest -q
 ```
-Tests do not require a real API key and do not make paid API calls.
 
-## Important notes
-- Groq model availability, vision support and free-tier quotas are controlled by the provider and may change. A `429` response means a provider usage limit was reached; it does not by itself mean the API key is invalid. The app now shows the provider's limit details and reset information when available. Check your Groq Console → Limits for the account's current quotas.
-- Local `.env` is used for local development. Streamlit Community Cloud uses App settings → Secrets; changing `.env` on your computer does not update the hosted app.
-- The usage indicator is per Streamlit session, not a secure global daily quota.
-- PDF visual understanding is limited to the first 12 pages per upload; up to 3 image payloads are sent in one model request.
-- The project does not claim access to official board or SAT question databases.
+## Creator
 
-## Usage limits (read this)
-- The app asks Groq for at most **950 output tokens** per answer (about 600-700 English words; the tutor aims for under 450). Other languages may fit less text.
-- On the current plan, `qwen/qwen3.8-27b` allows **1,000 output tokens per minute**. After a long answer, wait about a minute before the next question.
-- The limit belongs to the Groq account, so everyone using the same key shares it.
-- Daily and input limits (large images or PDFs) also apply. See Groq Console → Limits for your exact numbers.
-- On a higher plan, add `TADABBUR_MAX_TOKENS=2048` to `.env` (or Streamlit Secrets as an environment value).
-- Chats and bookmarks are lost when the page is refreshed.
-
-## About the creator
-**Muhammad Saad Ahmed** created and developed Tadabbur AI to help students understand concepts, not just collect answers. Its idea: *Deeper than the surface*.
-
-## Limits
-- Answers: up to 950 output tokens (the prompt asks for under 450 words). The Groq plan this was set up on allows 1,000 output tokens per minute, so wait about a minute after a long answer. Other limits also apply; see Groq Console → Limits.
-- Uploads: up to 10 files per message, 20 MB each. Only the first 3 images or PDF pages are sent as pictures. PDF text is read from the first 12 pages (12,000 characters per file).
-- Memory: the last 6 messages are sent to the AI.
-- Chats and bookmarks are lost when the page is refreshed.
-- AI answers can be wrong. Check important maths and science answers with your book or teacher.
+Created and developed by **Muhammad Saad Ahmed**.
